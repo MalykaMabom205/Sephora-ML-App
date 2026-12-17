@@ -4,7 +4,7 @@
 
 An independent end-to-end data science research project investigating how skincare reviews reveal customer satisfaction, consumer language and representation across self-reported skin tones and skin types. It combines data engineering, SQL, machine learning, reproducible evaluation and explainable AI.
 
-> **Project status:** Notebooks 01–03 are complete. The existing Streamlit application is preserved as the legacy prototype; it does **not** yet serve the newly validated Logistic Regression model. This repository is not affiliated with Sephora.
+> **Project status:** Notebooks 01–04 are complete. The existing Streamlit application is preserved as the legacy prototype; it does **not** yet serve the newly validated Logistic Regression model. This repository is not affiliated with Sephora.
 
 ## Research question
 
@@ -47,6 +47,7 @@ flowchart LR
 | [01 — Cleaning & EDA](notebooks/01_Cleaning_EDA.ipynb) | KaggleHub ingestion; chunked cleaning; duplicate-hash audit; SQLite indexes and exploratory analysis. |
 | [02 — ML & Validation](notebooks/02_ML_Validation.ipynb) | Product-disjoint splitting; training-only text features; majority baseline, Logistic Regression, Random Forest and XGBoost; threshold selection on validation only. |
 | [03 — Explainable AI & Fairness](notebooks/03_XAI_Fairness.ipynb) | Frozen-model reproducibility; author/text overlap sensitivity; rating-cue audit; linear feature contributions; subgroup performance and product-cluster bootstrap intervals. |
+| [04 — NLP & Consumer Intelligence](notebooks/04_NLP_Consumer_Intelligence.ipynb) | Review-language sentiment heuristics, transparent theme mentions, star-balanced topic discovery, subgroup analysis, and private semantic retrieval. |
 
 ### Model development and evaluation
 
@@ -80,12 +81,21 @@ The selected model's higher accuracy and macro F1 relative to the majority basel
 - **Explainability:** TF-IDF feature values multiplied by fitted Logistic Regression coefficients give exact contributions to model log-odds. Associations are not causal explanations.
 - **Representation:** 15.58% of full-database reviews lack a known skin-tone label; some self-reported groups are sparsely represented. Deep skin-tone lower-rating recall was 78.79% (exploratory 95% product-cluster bootstrap interval 68.84–88.06%, n=367 overall group reviews). Fair-light recall was 87.00% (82.87–90.56%, n=1,035). Overlapping uncertainty intervals and unequal support preclude definitive disparity claims. Smaller groups are withheld where support is inadequate.
 
+### Consumer NLP and semantic retrieval
+
+Notebook 04 used 35,000 uniformly sampled reviews for descriptive analysis and a row-disjoint 20,000-review star-balanced topic discovery sample; 19,957 discovery reviews met the minimum text length. TF-IDF and NMF produced ten tentative topics. Among 34,961 nonempty analysis reviews, hydration or dryness was mentioned in 37.05%, results or longevity in 29.82%, and fragrance or scent in 25.11%. Mentions overlap and do not necessarily express complaints.
+
+Mixed VADER language estimates ranged from 9.50% of one-star reviews to 1.44% of five-star reviews; 42.14% of one-star reviews received a positive lexicon label. This divergence illustrates why lexicon sentiment is not ground truth, and why review ratings, language and consumer satisfaction must be kept conceptually separate. Exploratory subgroup results are not evidence of causal differences or clinical outcomes.
+
+A private semantic index contains 6,000 review embeddings (384 dimensions) using Sentence Transformers. Initial queries retrieved relevant themes but sometimes returned contradictory valence; semantic similarity alone is not evidence of agreement. The private index, row IDs and raw excerpts are excluded from GitHub. See [Notebook 04 aggregate reports](results/04_nlp/).
+
 ## Reproduce the research
 
 1. Open each notebook from `notebooks/` in Google Colab, in numerical order.
 2. Notebook 01 retrieves the five review CSVs and product catalog using KaggleHub, builds the private local database, and saves a verified backup to your own Google Drive.
 3. Notebook 02 uses that database. It saves its private model and ML report archive to `MyDrive/Beauty_Consumer_Intelligence/Notebook_02/`. The reported run used pandas 2.2.3, scikit-learn 1.6.1 and XGBoost 3.4.1.
 4. Notebook 03 restores the prior artifacts and saves the XAI/fairness report to `MyDrive/Beauty_Consumer_Intelligence/Notebook_03/`.
+5. Notebook 04 computes the NLP reports and saves them to `MyDrive/Beauty_Consumer_Intelligence/Notebook_04/`; the private semantic index stays in `private_retrieval/` for Notebook 05.
 
 Expect approximately 621 MiB for the SQLite database plus space for local copies and downloads. Colab runtime and package versions may vary. Notebook 03 checks scikit-learn compatibility before loading the model. Only load model artifacts you personally created and trust.
 
@@ -116,8 +126,8 @@ The new model must be integrated through its own input contract and validated wi
 | 01 — Data engineering & EDA | Complete |
 | 02 — Validated classification | Complete |
 | 03 — Explainability and fairness | Complete |
-| 04 — Consumer NLP: themes, mixed sentiment and semantic retrieval | Next |
-| 05 — Retrieval-augmented beauty assistant (RAG) | Planned |
+| 04 — Consumer NLP: themes, mixed sentiment and semantic retrieval | Complete |
+| 05 — Retrieval-augmented beauty assistant (RAG) | Next |
 | 06 — Application integration, cloud deployment and monitoring | Planned |
 | 07 — Foundation shade inclusivity (separate shade-level dataset) | Planned |
 

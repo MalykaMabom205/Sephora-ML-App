@@ -1,0 +1,34 @@
+{
+  "database_reviews": 1094187,
+  "analysis_sample_reviews": 35000,
+  "topic_discovery_reviews": 20000,
+  "topic_fit_reviews": 19957,
+  "seed": 42,
+  "sampling": "Uniform descriptive sample and row-disjoint star-balanced discovery sample",
+  "lexicon": "VADER English; mixed if pos>=0.12 and neg>=0.12; positive compound>=0.05; negative compound<=-0.05",
+  "topic_model": "TF-IDF + NMF, 10 topics, topic IDs are exploratory and unlabeled",
+  "mention_patterns": {
+    "Hydration or dryness": "\\b(?:hydrat\\w*|dryness|dry skin|dehydrat\\w*|moisturi[sz]\\w*|flak\\w*)\\b",
+    "Texture or absorption": "\\b(?:texture|sticky|greasy|oily residue|absor\\w*|pilling|lightweight|heavy|tacky)\\b",
+    "Fragrance or scent": "\\b(?:fragrance|scent\\w*|smell\\w*|perfume\\w*|unscented|odor)\\b",
+    "Irritation or sensitivity": "\\b(?:irritat\\w*|sensitive|sensitivity|stinging|burning|redness|itch\\w*|rash)\\b",
+    "Breakouts or acne": "\\b(?:breakouts?|break(?:ing)? out|acne|pimples?|clogg?ed pores?|comedones?)\\b",
+    "Packaging or dispensing": "\\b(?:packaging|pump|dropper|bottle|jar|leak\\w*|dispenser|cap)\\b",
+    "Price or value": "\\b(?:price\\w*|expensive|cheap|afford\\w*|cost\\w*|worth|overpriced|value)\\b",
+    "Brightness or appearance": "\\b(?:brighten\\w*|dullness|glow\\w*|radiance|hyperpigment\\w*|dark spots?)\\b",
+    "Results or longevity": "\\b(?:results?|effective\\w*|work(?:s|ed|ing)?|long[- ]lasting|lasting|difference)\\b"
+  },
+  "semantic_index_built": true,
+  "versions": {
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "vaderSentiment": "3.3.2"
+  },
+  "limitations": [
+    "Lexicon and keyword heuristics are not validated sentiment annotations.",
+    "Repeated reviewers and products may remain; descriptive sample is not population prevalence.",
+    "Topics and mention categories are associations, not causal effects or clinical outcomes.",
+    "Group rates are exploratory, with subgroup support and small-cell suppression.",
+    "Semantic search is a bounded private prototype; retrieval quality requires separate evaluation."
+  ]
+}

@@ -22,3 +22,8 @@ sephora_output/
 sephora_ml_verified_output/
 sephora_xai_output/
 # Existing legacy final_sephora_model.pkl is already tracked; this does not remove it.
+# Private retrieval artifacts
+*.npz
+private_retrieval/
+sephora_nlp_output/
+sephora_rag_output/
