@@ -1,0 +1,4 @@
+split,full_reviews,full_products,sample_reviews,sample_positive_share
+train,729144,1645,60000,0.8248333333333333
+validation,193342,353,15000,0.8149333333333333
+test,171701,353,20000,0.81065

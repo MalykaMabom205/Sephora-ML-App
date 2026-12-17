@@ -1,0 +1,24 @@
+{
+  "research_task": "Retrospective review-rating classification; not product success forecasting",
+  "source_notebook": "Notebook 02, verified frozen Logistic Regression",
+  "threshold": 0.325,
+  "seed": 42,
+  "test_reviews": 20000,
+  "database_review_count": 1094187,
+  "sample_sizes": {
+    "train": 60000,
+    "validation": 15000,
+    "test": 20000
+  },
+  "method": "Exact linear-model log-odds decomposition; fixed-model overlap sensitivity; product-cluster bootstrap",
+  "bootstrap_replicates": 400,
+  "limitations": [
+    "No new independent holdout; sampled train/validation overlap checks only",
+    "Repeated or near-duplicate text and reviewer dependence may remain",
+    "Explicit rating-cue regex is incomplete; subgroup intervals are exploratory",
+    "Self-reported attributes and missingness limit interpretation; no causal fairness claim"
+  ],
+  "test_reproduced": true,
+  "model_retrained": false,
+  "includes_raw_text_or_identifiers": false
+}

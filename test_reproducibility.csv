@@ -1,0 +1,2 @@
+n,lower_ratings,high_ratings,accuracy,macro_f1,balanced_accuracy,negative_recall,negative_precision,roc_auc,pr_auc_negative_ap
+20000,3787,16213,0.93895,0.9005174716923627,0.9003148376386438,0.8381304462635332,0.8392384981491274,0.9740334927011647,0.9086084569897795
