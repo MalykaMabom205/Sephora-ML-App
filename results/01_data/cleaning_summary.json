@@ -1,0 +1,20 @@
+{
+  "source_products": 8494,
+  "source_reviews": 1094411,
+  "duplicate_hash_rows": 224,
+  "unmatched_reviews": 0,
+  "non_skincare_reviews": 0,
+  "invalid_ratings": 0,
+  "invalid_dates_retained": 0,
+  "clean_reviews": 1094187,
+  "skincare_catalog_products": 2420,
+  "skincare_products_with_reviews": 2351,
+  "unique_reviewers": 503216,
+  "high_ratings": 898129,
+  "lower_ratings": 196058,
+  "first_review_date": "2008-08-28",
+  "last_review_date": "2023-03-21",
+  "foundation_catalog_entries": 157,
+  "source": "Executed Notebook 01 ingestion, verified database, and SQL EDA outputs (2026-12-16).",
+  "note": "Catalog listing count is not shade count. Review counts do not represent customer population prevalence."
+}

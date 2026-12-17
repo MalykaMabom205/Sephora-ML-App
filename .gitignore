@@ -1,0 +1,24 @@
+# Local data, private model artifacts, notebooks checkpoints and credentials
+*.sqlite
+*.sqlite3
+*.db
+*.csv.gz
+product_info.csv
+reviews_*.csv
+*.zip
+*.joblib
+*.pkl
+*.pickle
+*.parquet
+*.env
+.env.*
+kaggle.json
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+data/
+outputs/
+sephora_output/
+sephora_ml_verified_output/
+sephora_xai_output/
+# Existing legacy final_sephora_model.pkl is already tracked; this does not remove it.

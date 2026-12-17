@@ -1,0 +1,4 @@
+pair,shared_products,shared_authors,shared_distinct_normalized_texts
+train / validation,0,2458,204
+train / test,0,3425,479
+validation / test,0,1064,72
