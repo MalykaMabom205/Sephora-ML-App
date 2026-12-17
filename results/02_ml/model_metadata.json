@@ -1,0 +1,23 @@
+{
+  "project": "Sephora retrospective skincare review classification",
+  "target": "1 = 4\u20135 stars; 0 = 1\u20133 stars",
+  "input_contract": "review_title stripped + space + review_text stripped; missing values become empty strings",
+  "model": "Logistic Regression",
+  "threshold": 0.325,
+  "seed": 42,
+  "database_reviews": 1094187,
+  "development_only": false,
+  "sample_sizes": {
+    "train": 60000,
+    "validation": 15000,
+    "test": 20000
+  },
+  "split": "product-disjoint group shuffle; sample within partitions",
+  "features": "TF-IDF fitted on training review title/body only",
+  "versions": {
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1"
+  },
+  "max_features": 10000
+}
