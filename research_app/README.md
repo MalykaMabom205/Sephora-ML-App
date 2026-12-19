@@ -51,8 +51,18 @@ current upstream license and relevant terms before redistributing any dataset.
 Only independently calculated aggregate metrics are included, not the dataset
 or any individual review content.
 
+## Release verification (2026-12-19)
+
+- Clean Python 3.12.16 environment with Streamlit 1.68.0: six dashboard tests
+  passed, including an automated Streamlit render test of the six displayed
+  metrics, both benchmark tables, grounding warning, and dataset attribution.
+- Local Streamlit server health endpoint returned `ok`.
+- `pip check` reported no broken requirements. A point-in-time `pip-audit`
+  scan of 33 resolved packages reported no known vulnerabilities; repeat before
+  and after deployment.
+- Direct verification of upstream dataset terms, browser-based desktop/mobile
+  accessibility checks, and target-host deployment verification remain pending.
+
 This is a candidate for owner review, not a claim of production readiness.
-Before deployment, confirm the upstream terms, scan dependencies, check the
-target hosting environment and accessibility, and verify that no private files
-are included. Never upload the private Notebook 06 viewer, notebook execution
-outputs or source data to the public app.
+Never upload the private Notebook 06 viewer, notebook execution outputs or source
+data to the public app.
