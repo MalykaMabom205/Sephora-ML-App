@@ -1,0 +1,47 @@
+{
+  "retrieval": [
+    {
+      "method": "dense",
+      "precision_at_5": 0.95,
+      "ndcg_at_5": 0.8596957204025408
+    },
+    {
+      "method": "hybrid",
+      "precision_at_5": 0.9,
+      "ndcg_at_5": 0.8373103081615982
+    },
+    {
+      "method": "lexical",
+      "precision_at_5": 0.8250000000000001,
+      "ndcg_at_5": 0.8445690937827695
+    }
+  ],
+  "baseline_generation": [
+    {
+      "status": "source_bound_format_pass",
+      "count": 3
+    },
+    {
+      "status": "scope_abstained",
+      "count": 2
+    }
+  ],
+  "grounding": {
+    "total_claims": 9.0,
+    "fully_supported": 1.0,
+    "partially_supported": 6.0,
+    "unsupported": 2.0,
+    "fully_supported_rate": 0.1111111111111111,
+    "unsupported_rate": 0.2222222222222222,
+    "mean_normalized_support": 0.4444444444444444
+  },
+  "evaluation": {
+    "questions": 8,
+    "judged_pairs": 103,
+    "index_size": 6000,
+    "embedding_dimension": 384,
+    "retrieval_ai_assisted": true,
+    "grounding_ai_assisted": true
+  },
+  "readiness": "aggregate_demo_only"
+}
