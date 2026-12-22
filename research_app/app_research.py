@@ -2,7 +2,8 @@
 from pathlib import Path
 import pandas as pd
 import streamlit as st
-from public_schema import load_public, load_notebook07
+from public_schema import load_public
+from notebook07_schema import load_notebook07
 st.set_page_config(page_title='Beauty Consumer Intelligence | Research',layout='wide')
 st.title('Beauty Consumer Intelligence')
 st.caption('Malyka Mabom · Independent Sephora skincare consumer research · Not affiliated with Sephora.')
