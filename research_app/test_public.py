@@ -3,7 +3,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from public_schema import load_public, load_notebook07
+from public_schema import load_public
+from notebook07_schema import load_notebook07
 
 HERE = Path(__file__).resolve().parent
 
