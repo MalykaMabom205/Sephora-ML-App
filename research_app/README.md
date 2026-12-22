@@ -3,7 +3,8 @@
 Independent research portfolio by Malyka Mabom; not affiliated with Sephora.
 
 This aggregate-only Streamlit dashboard uses the exact public summary exported by
-Notebook 06 from Notebook 05's completed experimental RAG benchmark. It does
+Notebook 06 from Notebook 05's completed experimental RAG benchmark, plus the
+finalized Notebook 07 aggregate tables. It does
 not expose raw reviews, source IDs, individual judgments, reviewer identifiers,
 private query packets, embeddings, model weights, generated claims, or live
 retrieval. The existing root app.py and its dependencies remain unchanged.
@@ -35,8 +36,33 @@ Do not configure secrets or private Drive data for this aggregate dashboard.
   2/9 unsupported or contradicted, normalized mean support 0.4444.
   These labels were not independently human-verified; this is not model accuracy.
 - Notebook 06 passed 39 integration cases, seven software unit tests and a
-  Streamlit AppTest on the exported app. The larger LLM and trusted classifier
-  are optional experiments that were not run. No public model is served.
+  Streamlit AppTest on the exported app. The larger LLM evaluation was subsequently completed privately in Notebook 07.
+  No model is served publicly.
+
+### Notebook 07 — finalized advanced RAG comparison (2026-12-21 UTC)
+
+The original run `20261221T003644878621Z` completed 53 unique claim reviews
+(77 emitted occurrences). The public [aggregate JSON](notebook07_summary.json)
+contains the two finalized per-arm tables supplied by the project owner,
+with displayed rates rounded to four decimal places. The completed export log
+reported 14 aggregate files in private Drive; the full archive was not accessible
+for independent retrieval during this update. No private evaluation records
+are included.
+
+| Arm | Full support | Unsupported | Direct relevance | Supported-relevant question coverage |
+|---|---:|---:|---:|---:|
+| A: smaller + hybrid | 14/21 (66.67%) | 2/21 | 95.24% | 7/8 |
+| B: larger + hybrid | 16/21 (76.19%) | 0/21 | 76.19% | 6/8 |
+| C: larger + hybrid + NLI | 14/16 (87.50%) | 0/16 | 87.50% | 6/8 |
+| D: larger + reranked + NLI | 17/19 (89.47%) | 0/19 | 84.21% | 6/8 |
+
+All arms answered 7/8, with 100% structural citation compliance among answers and
+100% scope abstention on tested controls. D's higher observed grounding is not
+proof of better coverage, statistical superiority, or production readiness.
+The NLI pass rate for filtered arms is a selection statistic, not independent
+truth verification. Audit grades were self-reviewed with AI guidance. The
+benchmark is small and partly reused from development; shared claims are not
+independent. The Notebook 05 pilot remains historical and is not the same cohort.
 
 Historical self-selected reviews and a small judged pool limit generalization.
 The dashboard makes no clinical efficacy, personalized skincare, purchasing,
@@ -63,6 +89,16 @@ or any individual review content.
 - Direct verification of upstream dataset terms, browser-based desktop/mobile
   accessibility checks, and target-host deployment verification remain pending.
 
-This is a candidate for owner review, not a claim of production readiness.
+This public aggregate research demonstration is not a production-ready RAG service.
 Never upload the private Notebook 06 viewer, notebook execution outputs or source
 data to the public app.
+
+## Notebook 07 dashboard release verification (2026-12-22)
+
+- Python 3.12.16, Streamlit 1.68.0: all 13 unit and AppTest checks passed.
+- The tests check both aggregate contracts, reject additional/private fields and
+  inconsistent rates or counts, preserve the original six metrics, and render
+  the four-arm grounding/coverage chart and diagnostic tables without errors.
+- The existing Notebook 05 summary, pinned Streamlit version and root legacy
+  application are unchanged. Hosted deployment verification is separate from
+  these local tests.
