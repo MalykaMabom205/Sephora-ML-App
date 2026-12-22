@@ -48,9 +48,9 @@ flowchart LR
 | [02 — ML & Validation](notebooks/02_ML_Validation.ipynb) | Product-disjoint splitting; training-only text features; majority baseline, Logistic Regression, Random Forest and XGBoost; threshold selection on validation only. |
 | [03 — Explainable AI & Fairness](notebooks/03_XAI_Fairness.ipynb) | Frozen-model reproducibility; author/text overlap sensitivity; rating-cue audit; linear feature contributions; subgroup performance and product-cluster bootstrap intervals. |
 | [04 — NLP & Consumer Intelligence](notebooks/04_NLP_Consumer_Intelligence.ipynb) | Review-language sentiment heuristics, transparent theme mentions, star-balanced topic discovery, subgroup analysis, and private semantic retrieval. |
-| 05 — Citation-aware RAG | Private retrieval and generation benchmark; pooled relevance judgments and preliminary claim audit. |
-| 06 — App integration & deployment | Aggregate-only Streamlit research dashboard, validation and tests. |
-| 07 — Advanced LLM optimization & evaluation | Controlled generator-size, NLI and reranking comparisons; completed AI-guided self-review. |
+| [05 — Citation-aware RAG](notebooks/05_RAG_Assistant.ipynb) | Private retrieval and generation benchmark; pooled relevance judgments and preliminary claim audit. |
+| [06 — App integration & deployment](notebooks/06_App_Integration_Testing_Deployment.ipynb) | Aggregate-only Streamlit research dashboard, validation and tests. |
+| [07 — Advanced LLM optimization & evaluation](notebooks/07_Advanced_LLM_Optimization_Evaluation.ipynb) | Controlled generator-size, NLI and reranking comparisons; completed AI-guided self-review. |
 
 ### Model development and evaluation
 
@@ -93,6 +93,8 @@ Mixed VADER language estimates ranged from 9.50% of one-star reviews to 1.44% of
 A private semantic index contains 6,000 review embeddings (384 dimensions) using Sentence Transformers. Initial queries retrieved relevant themes but sometimes returned contradictory valence; semantic similarity alone is not evidence of agreement. The private index, row IDs and raw excerpts are excluded from GitHub. See [Notebook 04 aggregate reports](results/04_nlp/).
 
 ## RAG research and advanced LLM evaluation (Notebooks 05–07)
+
+**Notebook source copies:** all outputs are cleared. The Notebook 05 [generation revision](notebooks/nb05_generation_14.py), Notebook 07 [fixed-pool recovery](notebooks/Notebook07_Section2_Recovery.py) and [finalization-only notebook](notebooks/07_Finalization_Only.ipynb) document the historical recovery workflow. They require original private inputs; rerunning is not needed to view the saved report and must not overwrite original grades. The Notebook 07 experiment design is archived rather than represented as an exact independent rerun.
 
 Notebook 05 evaluated three retrieval methods over eight predefined research questions using 103 pooled query/review relevance judgments. Dense retrieval had Precision@5 0.950 and NDCG@5 0.8597; hybrid 0.900 and 0.8373; lexical 0.825 and 0.8446. The historical three-question generation pilot had structural citation compliance on all three answers but only 1/9 fully supported claims. These historical results are kept separate from the controlled Notebook 07 run.
 
