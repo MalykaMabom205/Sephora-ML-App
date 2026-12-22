@@ -4,7 +4,7 @@
 
 An independent end-to-end data science research project investigating how skincare reviews reveal customer satisfaction, consumer language and representation across self-reported skin tones and skin types. It combines data engineering, SQL, machine learning, reproducible evaluation and explainable AI.
 
-> **Project status:** Notebooks 01–04 are complete. The existing Streamlit application is preserved as the legacy prototype; it does **not** yet serve the newly validated Logistic Regression model. This repository is not affiliated with Sephora.
+> **Project status:** Notebooks 01–07 are complete. The [public research dashboard](https://beauty-consumer-intelligence-research.streamlit.app/) displays aggregate research evaluations only; the existing root Streamlit application remains a separate legacy prototype. No validated classifier or RAG model is publicly served. This repository is not affiliated with Sephora.
 
 ## Research question
 
@@ -48,6 +48,9 @@ flowchart LR
 | [02 — ML & Validation](notebooks/02_ML_Validation.ipynb) | Product-disjoint splitting; training-only text features; majority baseline, Logistic Regression, Random Forest and XGBoost; threshold selection on validation only. |
 | [03 — Explainable AI & Fairness](notebooks/03_XAI_Fairness.ipynb) | Frozen-model reproducibility; author/text overlap sensitivity; rating-cue audit; linear feature contributions; subgroup performance and product-cluster bootstrap intervals. |
 | [04 — NLP & Consumer Intelligence](notebooks/04_NLP_Consumer_Intelligence.ipynb) | Review-language sentiment heuristics, transparent theme mentions, star-balanced topic discovery, subgroup analysis, and private semantic retrieval. |
+| 05 — Citation-aware RAG | Private retrieval and generation benchmark; pooled relevance judgments and preliminary claim audit. |
+| 06 — App integration & deployment | Aggregate-only Streamlit research dashboard, validation and tests. |
+| 07 — Advanced LLM optimization & evaluation | Controlled generator-size, NLI and reranking comparisons; completed AI-guided self-review. |
 
 ### Model development and evaluation
 
@@ -89,6 +92,25 @@ Mixed VADER language estimates ranged from 9.50% of one-star reviews to 1.44% of
 
 A private semantic index contains 6,000 review embeddings (384 dimensions) using Sentence Transformers. Initial queries retrieved relevant themes but sometimes returned contradictory valence; semantic similarity alone is not evidence of agreement. The private index, row IDs and raw excerpts are excluded from GitHub. See [Notebook 04 aggregate reports](results/04_nlp/).
 
+## RAG research and advanced LLM evaluation (Notebooks 05–07)
+
+Notebook 05 evaluated three retrieval methods over eight predefined research questions using 103 pooled query/review relevance judgments. Dense retrieval had Precision@5 0.950 and NDCG@5 0.8597; hybrid 0.900 and 0.8373; lexical 0.825 and 0.8446. The historical three-question generation pilot had structural citation compliance on all three answers but only 1/9 fully supported claims. These historical results are kept separate from the controlled Notebook 07 run.
+
+Notebook 07 compared a smaller and larger generator over the same hybrid evidence, an NLI (natural language inference) gate for the larger generator, and reranking the fixed judged pool plus the gate. The final audit graded **53 unique claims**, corresponding to **77 claim occurrences** across the four arms; the same claim can appear in multiple arms. Audit provenance: completed self-review with AI guidance, not independent human verification.
+
+| Configuration | Answers | Emitted claims | Full support | Unsupported | Direct relevance | Questions with ≥1 supported + relevant claim |
+|---|---:|---:|---:|---:|---:|---:|
+| A — Small + hybrid | 7/8 | 21 | 14/21 (66.67%) | 2/21 (9.52%) | 95.24% | 7/8 |
+| B — Larger + hybrid | 7/8 | 21 | 16/21 (76.19%) | 0/21 | 76.19% | 6/8 |
+| C — Larger + hybrid + NLI | 7/8 | 16 | 14/16 (87.50%) | 0/16 | 87.50% | 6/8 |
+| D — Larger + reranked + NLI | 7/8 | 19 | **17/19 (89.47%)** | 0/19 | 84.21% | 6/8 |
+
+D's observed full-support rate was 22.80 percentage points higher than A's, with normalized support of 94.74%. However, A covered more questions with at least one fully supported and directly relevant claim; grounding and coverage are distinct. All arms achieved 100% citation-format compliance among answered questions and 100% abstention on the tested out-of-scope controls. C and D's 100% automatic NLI pass rates reflect the gate's selection rule; they are not independent measures of factual accuracy.
+
+The eight questions are exploratory and partly reused from development, claims overlap across arms, and a single AI-guided self-audit does not establish statistical superiority or generalization. Zero observed unsupported claims does not mean the system cannot hallucinate. Independent blind grading, inter-rater agreement, larger held-out questions and unpooled retrieval evaluation remain future work. The public app is an aggregate-only research display, not a live RAG service.
+
+**Results:** [Notebook 07 aggregate tables](research_app/notebook07_summary.json) · [Dashboard documentation](research_app/README.md) · [Live dashboard](https://beauty-consumer-intelligence-research.streamlit.app/). Run ID `20261221T003644878621Z`. The JSON transcribes the owner's finalized Colab tables and successful export log; its rates retain the displayed rounding. The full 14-file archive was saved privately to Drive and was not independently retrieved for this release. No review excerpts, source IDs, private grades or model weights are included.
+
 ## Reproduce the research
 
 1. Open each notebook from `notebooks/` in Google Colab, in numerical order.
@@ -96,6 +118,7 @@ A private semantic index contains 6,000 review embeddings (384 dimensions) using
 3. Notebook 02 uses that database. It saves its private model and ML report archive to `MyDrive/Beauty_Consumer_Intelligence/Notebook_02/`. The reported run used pandas 2.2.3, scikit-learn 1.6.1 and XGBoost 3.4.1.
 4. Notebook 03 restores the prior artifacts and saves the XAI/fairness report to `MyDrive/Beauty_Consumer_Intelligence/Notebook_03/`.
 5. Notebook 04 computes the NLP reports and saves them to `MyDrive/Beauty_Consumer_Intelligence/Notebook_04/`; the private semantic index stays in `private_retrieval/` for Notebook 05.
+6. Notebooks 05–07 use the private Drive artifacts; their raw passages, annotations and execution outputs are not distributed. The reported Notebook 07 run is finalized; rerunning generation is not required to view its results.
 
 Expect approximately 621 MiB for the SQLite database plus space for local copies and downloads. Colab runtime and package versions may vary. Notebook 03 checks scikit-learn compatibility before loading the model. Only load model artifacts you personally created and trust.
 
@@ -112,7 +135,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The new model must be integrated through its own input contract and validated with integration tests before switching the deployed application.
+The validated classifier has not replaced the legacy model. The separately deployed public research app uses `research_app/app_research.py` and aggregate-only summaries; see its [deployment and test instructions](research_app/README.md).
 
 ## Limitations and next steps
 
@@ -127,10 +150,11 @@ The new model must be integrated through its own input contract and validated wi
 | 02 — Validated classification | Complete |
 | 03 — Explainability and fairness | Complete |
 | 04 — Consumer NLP: themes, mixed sentiment and semantic retrieval | Complete |
-| 05 — Retrieval-augmented beauty assistant (RAG) | Next |
-| 06 — Application integration, cloud deployment and monitoring | Planned |
-| 07 — Foundation shade inclusivity (separate shade-level dataset) | Planned |
+| 05 — Retrieval-augmented beauty assistant (RAG) | Complete |
+| 06 — Application integration and aggregate dashboard deployment | Complete |
+| 07 — Advanced LLM optimization and evaluation | Complete |
+| Future — Foundation shade inclusivity (separate shade-level dataset) | Planned |
 
 ## Tools
 
-Python · pandas · NumPy · SQLite · SQL · scikit-learn · XGBoost · Matplotlib · KaggleHub · Google Colab · Streamlit (legacy prototype).
+Python · pandas · NumPy · SQLite · SQL · scikit-learn · XGBoost · Matplotlib · KaggleHub · Google Colab · Sentence Transformers · Qwen · cross-encoder reranking · NLI · Streamlit.
