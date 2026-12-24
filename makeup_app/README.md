@@ -66,6 +66,42 @@ The preparer retrieves Kaggle's version 1 archive if no local directory is suppl
 
 The app is tested against the real snapshot with Streamlit AppTest (default metrics, category filter, marked verified filter, rating filter and reset), plus aggregate reconciliation and denominator tests.
 
+## AI Makeup Lab — validated classification, aspect sentiment, personalized recommendations
+
+The live dashboard includes three new interactive tools within **AI Makeup Lab**. It uses the existing real Ulta snapshot, not synthetic customer reviews.
+
+### Review rating classification
+
+The task estimates an **existing review's high (4–5 stars) versus lower (1–3 stars) rating** from title and body language alone. It does not predict sales, future ratings, or a person's future experience. Before splitting, all 5,422 rows with review IDs shared across product links, 2 empty normalized texts, and 511 rows with repeated normalized texts were excluded, leaving 21,880 model-eligible rows. Training-only TF-IDF (5,000 unigrams/bigrams, minimum document frequency 7); Logistic Regression settings and score threshold were selected by validation macro F1. Product-link-disjoint train, validation and test contain 13,751, 3,664 and 4,465 reviews, respectively. Product-link IDs, review IDs and identical normalized text have zero overlap across splits. Distinct listing IDs can still represent related products; reviewer overlap and paraphrased duplicates were not audited.
+
+| Held-out test metric | Logistic regression | Majority baseline |
+|---|---:|---:|
+| Accuracy | 92.70% | 74.56% |
+| Macro F1 | 0.9040 | 0.4271 |
+| Balanced accuracy | 90.49% | 50.00% |
+| Lower-rating recall | 86.00% | 0.00% |
+| ROC-AUC | 0.9707 | 0.5000 |
+
+Chosen C = 1.0, no class balancing, decision threshold = 0.600, validation macro F1 = 0.9028. The raw score is not calibrated probability. Explicit rating cues are partially removed; residual cues can remain. The dashboard abstains on text without learned terms. It shows the actual linear contribution to log-odds for matched terms. Portable JSON weights/IDF were checked against scikit-learn on all 4,465 test records (max absolute score difference 3.89e-16); no raw text, author IDs, or pickled executable model are distributed.
+
+### Aspect-based sentiment explorer
+
+Ten named keyword aspects are attached to review clauses; VADER compound scores classify each mentioned aspect as positive (>=0.05), negative (<=-0.05), neutral, or mixed if opposing polarities appear in different clauses. This produced **41,311 aspect assignments** across 27,815 written pairs (25,912 positive, 4,641 negative, 9,355 neutral, 1,403 mixed). Counts reconcile with the original keyword-mention facts and respect sidebar filters. The same rule-based method analyzes user-entered text with matched clauses. **No independently annotated aspect sentiment gold set exists**; keyword omission, negation, sarcasm, multiple aspects sharing clauses and English-lexicon bias limit accuracy. These estimates are not human-validated aspect classifications or clinical conclusions.
+
+### Personalized product finder
+
+Transparent preference-constrained ranking: pick category, historical maximum price, preferred brands, review minimum and up to three priority aspects. Ratings are shrunk with 20 pseudo-counts at the dataset high-rating share; selected positive aspect shares are shrunk with 10 pseudo-counts at each aspect's global positive share. All selected aspects must have >=2 mentions. The adjustable weighted average combines rating and aspect signals; no selected aspects uses rating only. The ranking is **content-based and preference-driven**, not collaborative filtering, probability of purchase, or a claim of shade compatibility. No user interaction/purchase data is available for a personalized-ranking accuracy benchmark. Unit tests verify hard constraints, monotonic score ordering, unique listings, missing-result behavior and evidence coverage.
+
+### Reproduce the ML extension
+
+```bash
+pip install -r makeup_app/requirements-training.txt
+python makeup_app/train_intelligence.py --source /path/to/kaggle_csvs
+python -m unittest discover -s makeup_app -p 'test*.py' -v
+```
+
+With no --source, the script retrieves Kaggle v1. The dataset checksum is recorded in the model evaluation. `data/review_model.json.gz.b64` is a safe text-armored JSON model. `data/ml_evaluation.json` records the split, metrics, threshold, baseline, exclusions and caveats. `data/aspect_facts_*.csv.gz.b64` stores counts by product listing, year, rating, verified flag, aspect, and estimated label (no raw excerpts); `data/aspect_evaluation.json` documents the method. All seven unit/AppTest checks passed against these real snapshots. Existing Sephora and original makeup analytic views are retained.
+
 ## Interpretation
 
 This sample is historical, self-selected, potentially syndicated and not representative of all consumers. Ratings and keyword mentions are not independent outcomes, evidence of efficacy, or sentiment ground truth. Catalog prices are snapshot values, not prices paid; the last year (2024) is incomplete. Repeat IDs across products and missing data preclude naive inference. Explicit recommendation share is Yes divided by Yes + No; missing responses are excluded. No model trained on this dataset is served, and no claims about sales, future purchase behavior or population-level brand superiority are made.
