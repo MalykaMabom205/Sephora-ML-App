@@ -14,7 +14,7 @@ st.markdown("""
 .stApp {background:#faf7f5;color:#272027}
 [data-testid="stSidebar"] {background:#f1e9e8}
 [data-testid="stSidebar"] * {color:#382933}
-.block-container {max-width:1440px; padding-top:2rem}
+.block-container {max-width:1440px; padding-top:4.5rem}
 h1,h2,h3 {font-family:Georgia,serif;letter-spacing:-.035em;color:#34232f}
 .hero {border:1px solid #ead9df;border-radius:16px;padding:30px 34px;margin-bottom:20px;background:linear-gradient(110deg,#2e2030,#664250);color:#fff}
 .hero h1 {font-size:2.7rem;color:#fff;line-height:1.15;margin:12px 0}
@@ -24,7 +24,7 @@ h1,h2,h3 {font-family:Georgia,serif;letter-spacing:-.035em;color:#34232f}
 [data-testid="stMetricValue"] {color:#513345}
 .stTabs [data-baseweb="tab-list"] {gap:18px}
 .stTabs [data-baseweb="tab"] {padding:12px 5px;font-weight:600}
-[data-testid="stCaptionContainer"] {color:#73636f}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p {color:#73636f !important}
 </style>
 <div class="hero"><div class="eyebrow">Malyka Mabom · Beauty Consumer Intelligence</div>
 <h1>Makeup Intelligence Lab</h1><p>Explore historical Ulta makeup reviews, compare products and brands, and investigate the language behind customer ratings. A companion to the Sephora skincare research.</p></div>
@@ -75,11 +75,11 @@ s=summarize(d).iloc[0]
 prod=products(q,d)
 kpi=st.columns(5)
 kpi[0].metric("Catalog listings",f"{len(q):,}")
-kpi[1].metric("Written review–listing pairs",f"{int(s.n):,}")
+kpi[1].metric("Written pairs",f"{int(s.n):,}",help="One retained written review ID per product listing; not a count of unique consumers.")
 kpi[2].metric("Mean stars",fmt_num(s.mean_rating))
 kpi[3].metric("4–5 star share",fmt_pct(s.high_share))
 kpi[4].metric("Would recommend¹",fmt_pct(s.recommend_share))
-st.caption(f"¹ Based on {int(s.recommend_n):,} filtered records with an explicit Yes/No response. Reviews can appear on more than one listing. Ratings describe this dataset, not sales or future product performance.")
+st.caption(f"Written pairs = distinct review ID × product listing. ¹ Based on {int(s.recommend_n):,} filtered records with an explicit Yes/No response. Reviews can appear on more than one listing. Ratings describe this dataset, not sales or future product performance.")
 if d.empty:
     st.warning("No written review records match these filters. Broaden your filters; catalog and audit information remain available.")
 
