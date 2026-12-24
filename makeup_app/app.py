@@ -7,6 +7,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 from analytics import load_data, filter_data, summarize, products, theme_table
+from intelligence_ui import render_intelligence
 
 st.set_page_config(page_title="Beauty Consumer Intelligence | Makeup", page_icon="💄",layout="wide")
 st.markdown("""
@@ -52,7 +53,7 @@ def plot(fig):
     st.plotly_chart(style(fig),width="stretch",config={"displayModeBar":False})
 
 st.sidebar.header("Explore the data")
-st.sidebar.caption("Filters apply across the dashboard. No selection means all values.")
+st.sidebar.caption("Filters apply to historical analytics, including aspect sentiment. The classifier and personal finder use independent inputs.")
 def reset_filters():
     for key in list(st.session_state):
         if key.startswith("flt_"):
@@ -83,7 +84,7 @@ st.caption(f"Written pairs = distinct review ID × product listing. ¹ Based on 
 if d.empty:
     st.warning("No written review records match these filters. Broaden your filters; catalog and audit information remain available.")
 
-overview,brands_tab,compare_tab,themes_tab,bridge=st.tabs(["Market overview","Brand & product explorer","Compare products","Consumer language","Research & data audit"])
+overview,brands_tab,compare_tab,themes_tab,ai_tab,bridge=st.tabs(["Market overview","Brand & product explorer","Compare products","Consumer language","AI Makeup Lab","Research & data audit"])
 
 with overview:
     left,right=st.columns([1,1],gap="large")
@@ -197,6 +198,9 @@ with themes_tab:
         st.dataframe(table.assign(share_pct=(100*table.share).round(2))[["theme","rating_group","mentions","eligible","share_pct"]],hide_index=True,width="stretch")
         st.download_button("Download theme counts (CSV)",table.to_csv(index=False).encode(),"makeup_theme_counts.csv","text/csv")
     st.info("Theme differences are descriptive associations. No individual text or reviewer identity is distributed; discomfort mentions do not establish an adverse effect or clinical diagnosis.")
+
+with ai_tab:
+    render_intelligence(p,f,d)
 
 with bridge:
     st.subheader("A companion to the Sephora skincare research")
