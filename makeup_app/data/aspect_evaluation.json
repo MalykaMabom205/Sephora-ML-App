@@ -1,0 +1,24 @@
+{
+  "method": "VADER compound on aspect-bearing clauses; mixed if both positive and negative clauses; neutral otherwise; thresholds \u00b10.05",
+  "written_pairs": 27815,
+  "aspect_assignments": 41311,
+  "aspect_counts": {
+    "application": 6543,
+    "coverage": 5678,
+    "finish": 6312,
+    "irritation": 1224,
+    "packaging": 2570,
+    "shade": 3830,
+    "texture": 5895,
+    "transfer": 492,
+    "value": 3323,
+    "wear": 5444
+  },
+  "label_counts": {
+    "mixed": 1403,
+    "negative": 4641,
+    "neutral": 9355,
+    "positive": 25912
+  },
+  "validation": "Rule-based estimates, no manually labeled aspect-sentiment gold set. Multiple aspects in the same clause can inherit the same polarity."
+}
