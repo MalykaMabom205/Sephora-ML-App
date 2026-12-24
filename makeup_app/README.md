@@ -4,6 +4,8 @@
 
 An interactive companion to the [Sephora Beauty Consumer Intelligence project](../README.md), focused on makeup product discovery and descriptive customer review analytics. The source datasets remain separate: Sephora skincare and Ulta makeup differ in retailer, sampling, product mix, period and grain. This is not a causal retailer comparison or a predictive recommendation system.
 
+**Live app:** [Makeup Intelligence Lab on Streamlit](https://makeup-intelligence-lab.streamlit.app/)
+
 ## Open locally
 
 From the repository root, in a separate Python 3.12 environment:
