@@ -1,0 +1,86 @@
+{
+  "source_sha256": {
+    "cleaned_makeup_products.csv": "e0ba6b16149a3540fcd4d6ab66d5801190627de38f089f0bdbd111c8bd1c28f7",
+    "cleaned_makeup_reviews.csv": "db333d2252cde38343cd49362b034c42c8b77dd40da38dd8e45d018220d9d2ec"
+  },
+  "sklearn_version": "1.8.0",
+  "source_written_pairs": 27815,
+  "shared_review_id_rows_excluded": 5422,
+  "empty_normalized_rows_excluded": 2,
+  "repeated_normalized_rows_excluded": 511,
+  "eligible_rows": 21880,
+  "splits": {
+    "train": {
+      "rows": 13751,
+      "products": 723,
+      "lower": 3578,
+      "high": 10173
+    },
+    "validation": {
+      "rows": 3664,
+      "products": 181,
+      "lower": 936,
+      "high": 2728
+    },
+    "test": {
+      "rows": 4465,
+      "products": 227,
+      "lower": 1136,
+      "high": 3329
+    }
+  },
+  "split_overlap": {
+    "product_link_ids": 0,
+    "review_ids": 0,
+    "normalized_text": 0
+  },
+  "model": "TF-IDF unigram/bigram + Logistic Regression",
+  "feature_count": 5000,
+  "chosen_C": 1.0,
+  "class_weight": null,
+  "threshold": 0.5999999999999999,
+  "validation_macro_f1": 0.9028315323283898,
+  "validation_configurations": 174,
+  "test": {
+    "accuracy": 0.9269876819708847,
+    "macro_f1": 0.9039974937343358,
+    "balanced_accuracy": 0.9049349982441963,
+    "lower_rating_recall": 0.8600352112676056,
+    "roc_auc": 0.9707190650662763,
+    "confusion": [
+      [
+        977,
+        159
+      ],
+      [
+        167,
+        3162
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "accuracy": 0.7455767077267638,
+    "macro_f1": 0.4271234282781627,
+    "balanced_accuracy": 0.5,
+    "lower_rating_recall": 0.0,
+    "roc_auc": 0.5,
+    "confusion": [
+      [
+        0,
+        1136
+      ],
+      [
+        0,
+        3329
+      ]
+    ]
+  },
+  "portable_score_max_abs_error": 3.885780586188048e-16,
+  "test_no_vocabulary_rows": 0,
+  "limitations": [
+    "Retrospective classification of existing stars, not sentiment ground truth or future ratings.",
+    "Product-link-disjoint split; distinct IDs can still refer to similar products or syndicated prose. Reviewer overlap and near-duplicate paraphrases were not audited.",
+    "Obvious rating expressions are stripped; residual rating cues and selection bias remain.",
+    "Score is uncalibrated; no model prediction is published for zero matched terms."
+  ]
+}
