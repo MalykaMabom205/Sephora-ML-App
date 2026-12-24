@@ -10,6 +10,10 @@ An independent end-to-end data science research project investigating how skinca
 
 A separate, interactive Streamlit analytics application extends the project into makeup using [Luxxify: Ulta Makeup Reviews (Kaggle)](https://www.kaggle.com/datasets/zarasarkar/makeup-insights-customer-reviews). After removing image/video records, repeated written listing/review pairs and unmatched catalog records, the snapshot contains **27,815 written review–listing pairs**, **24,909 distinct review IDs**, and 1,373 catalog listings. It supports filters, category and brand analytics, product comparisons, keyword-theme analysis, CSV exports and a data-quality audit. The public snapshots contain aggregate review counts only; no individual review text or reviewer data. The Sephora skincare study and its existing dashboards remain unchanged. **[Open the live Makeup Intelligence Lab dashboard](https://makeup-intelligence-lab.streamlit.app/).** See [Makeup Intelligence Lab documentation and deployment instructions](makeup_app/README.md).
 
+### AI Makeup Lab extension
+
+The [live makeup dashboard](https://makeup-intelligence-lab.streamlit.app/) now includes **review rating classification, aspect-based sentiment estimates, and a personalized product finder**. A product-link-disjoint held-out set of 4,465 Ulta written reviews yielded **92.70% accuracy and 0.9040 macro F1** (majority baseline 0.4271); lower-rating recall was 86.00%. The aspect explorer uses 41,311 keyword/clause VADER assignments, not independently validated sentiment labels. Recommendations use category, historical budget, optional brand preferences and selected aspects with transparent smoothed evidence; they are not purchase-probability predictions. The training/evaluation scripts, reproducible aggregate data, portable JSON weights, and tested app are under [makeup_app/](makeup_app/README.md). Existing Sephora research and dashboards remain unchanged.
+
 ## Research question
 
 Can review language classify existing product-review ratings reliably, including for lower-rated reviews, while identifying limitations caused by review overlap, mixed sentiment and uneven demographic coverage?
