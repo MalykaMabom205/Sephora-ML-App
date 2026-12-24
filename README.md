@@ -6,6 +6,10 @@ An independent end-to-end data science research project investigating how skinca
 
 > **Project status:** Notebooks 01–07 are complete. The [public research dashboard](https://beauty-consumer-intelligence-research.streamlit.app/) displays aggregate research evaluations only; the existing root Streamlit application remains a separate legacy prototype. No validated classifier or RAG model is publicly served. This repository is not affiliated with Sephora.
 
+## Makeup Intelligence Lab — Ulta extension
+
+A separate, interactive Streamlit analytics application extends the project into makeup using [Luxxify: Ulta Makeup Reviews (Kaggle)](https://www.kaggle.com/datasets/zarasarkar/makeup-insights-customer-reviews). After removing image/video records, repeated written listing/review pairs and unmatched catalog records, the snapshot contains **27,815 written review–listing pairs**, **24,909 distinct review IDs**, and 1,373 catalog listings. It supports filters, category and brand analytics, product comparisons, keyword-theme analysis, CSV exports and a data-quality audit. The public snapshots contain aggregate review counts only; no individual review text or reviewer data. The Sephora skincare study and its existing dashboards remain unchanged. See [Makeup Intelligence Lab documentation and deployment instructions](makeup_app/README.md).
+
 ## Research question
 
 Can review language classify existing product-review ratings reliably, including for lower-rated reviews, while identifying limitations caused by review overlap, mixed sentiment and uneven demographic coverage?

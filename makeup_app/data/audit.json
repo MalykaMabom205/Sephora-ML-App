@@ -1,0 +1,50 @@
+{
+  "source": "zarasarkar/makeup-insights-customer-reviews",
+  "version": 1,
+  "license_listed": "MIT",
+  "source_sha256": {
+    "cleaned_makeup_products.csv": "e0ba6b16149a3540fcd4d6ab66d5801190627de38f089f0bdbd111c8bd1c28f7",
+    "cleaned_makeup_reviews.csv": "db333d2252cde38343cd49362b034c42c8b77dd40da38dd8e45d018220d9d2ec"
+  },
+  "catalog_listings": 1373,
+  "source_rows": 314029,
+  "type_counts": {
+    "image": 255902,
+    "pure_text": 52180,
+    "video": 5947
+  },
+  "written_rows": 52180,
+  "repeated_written_pairs_removed": 23680,
+  "deduplicated_written_pairs": 28500,
+  "unmatched_written_pairs_removed": 685,
+  "invalid_ratings_removed": 0,
+  "retained_review_listing_pairs": 27815,
+  "unique_review_ids_retained": 24909,
+  "review_ids_shared_across_listings": 2516,
+  "listings_with_reviews": 1372,
+  "missing_brand": 729,
+  "invalid_brand_labels_removed": 286,
+  "missing_category": 22,
+  "reported_shade_count": 64,
+  "nonempty_title_or_body": 27815,
+  "year_min": 2014,
+  "year_max": 2024,
+  "high_rating_count": 20504,
+  "mean_rating": 4.058960992270357,
+  "verified_marked_count": 6442,
+  "recommend_answered_count": 13405,
+  "recommend_yes_count": 10692,
+  "fact_rows": 10237,
+  "themes": {
+    "shade": "Shade & undertone",
+    "coverage": "Coverage",
+    "finish": "Finish & oil",
+    "wear": "Wear & longevity",
+    "texture": "Texture & feel",
+    "application": "Application",
+    "transfer": "Transfer & smudging",
+    "value": "Price & value",
+    "packaging": "Packaging",
+    "irritation": "Discomfort & irritation"
+  }
+}
