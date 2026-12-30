@@ -6,6 +6,16 @@ An interactive companion to the [Sephora Beauty Consumer Intelligence project](.
 
 **Live app:** [Makeup Intelligence Lab on Streamlit](https://makeup-intelligence-lab.streamlit.app/)
 
+## Connected beauty research suite
+
+- [Makeup Intelligence Lab · Ulta](https://makeup-intelligence-lab.streamlit.app/) — Makeup reviews, AI rating classification, aspect sentiment and personalized product discovery.
+- [Sephora Skincare Intelligence](https://beauty-consumer-intelligence-research.streamlit.app/) — Skincare consumer research, review classification evaluations and explainability.
+- [Foundation Shade Equity Lab](https://foundation-shade-equity-lab.streamlit.app/) — Historical foundation shade coverage, equity auditing and cross-brand shade matching.
+
+Source code: [Sephora skincare and Ulta makeup](https://github.com/MalykaMabom205/Sephora-ML-App) · [Foundation Shade Equity Lab](https://github.com/MalykaMabom205/Foundation-Shade-Equity-Lab).
+
+The Makeup Intelligence Lab is the navigation hub for these companion studies. Each app retains its own historical source, data grain, scope and evaluation method. The links do not combine raw records, imply retailer-level comparisons, or establish current product availability. These are independent portfolio projects, not affiliated with Sephora or Ulta.
+
 ## Open locally
 
 From the repository root, in a separate Python 3.12 environment:
