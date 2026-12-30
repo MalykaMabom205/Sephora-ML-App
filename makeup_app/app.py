@@ -52,6 +52,11 @@ def fmt_num(x):
 def plot(fig):
     st.plotly_chart(style(fig),width="stretch",config={"displayModeBar":False})
 
+st.sidebar.subheader("Beauty research suite")
+st.sidebar.markdown("[Sephora Skincare Intelligence](https://beauty-consumer-intelligence-research.streamlit.app/)")
+st.sidebar.markdown("[Foundation Shade Equity Lab](https://foundation-shade-equity-lab.streamlit.app/)")
+st.sidebar.caption("Independent companion studies; datasets and analytical methods remain separate.")
+st.sidebar.divider()
 st.sidebar.header("Explore the data")
 st.sidebar.caption("Filters apply to historical analytics, including aspect sentiment. The classifier and personal finder use independent inputs.")
 def reset_filters():
