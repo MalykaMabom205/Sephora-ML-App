@@ -5,6 +5,10 @@ import streamlit as st
 from public_schema import load_public
 from notebook07_schema import load_notebook07
 st.set_page_config(page_title='Beauty Consumer Intelligence | Research',layout='wide')
+st.sidebar.subheader("Beauty research suite")
+st.sidebar.markdown("[Makeup Intelligence Lab · Ulta](https://makeup-intelligence-lab.streamlit.app/)")
+st.sidebar.markdown("[Foundation Shade Equity Lab](https://foundation-shade-equity-lab.streamlit.app/)")
+st.sidebar.caption("Independent companion studies; datasets and analytical methods remain separate.")
 st.title('Beauty Consumer Intelligence')
 st.caption('Malyka Mabom · Independent Sephora skincare consumer research · Not affiliated with Sephora.')
 try:
