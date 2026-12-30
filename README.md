@@ -6,6 +6,16 @@ An independent end-to-end data science research project investigating how skinca
 
 > **Project status:** Notebooks 01–07 are complete. The [public research dashboard](https://beauty-consumer-intelligence-research.streamlit.app/) displays aggregate research evaluations only; the existing root Streamlit application remains a separate legacy prototype. No validated classifier or RAG model is publicly served. This repository is not affiliated with Sephora.
 
+## Connected beauty research suite
+
+- [Makeup Intelligence Lab · Ulta](https://makeup-intelligence-lab.streamlit.app/) — Makeup reviews, AI rating classification, aspect sentiment and personalized product discovery.
+- [Sephora Skincare Intelligence](https://beauty-consumer-intelligence-research.streamlit.app/) — Skincare consumer research, review classification evaluations and explainability.
+- [Foundation Shade Equity Lab](https://foundation-shade-equity-lab.streamlit.app/) — Historical foundation shade coverage, equity auditing and cross-brand shade matching.
+
+Source code: [Sephora skincare and Ulta makeup](https://github.com/MalykaMabom205/Sephora-ML-App) · [Foundation Shade Equity Lab](https://github.com/MalykaMabom205/Foundation-Shade-Equity-Lab).
+
+The Makeup Intelligence Lab is the navigation hub for these companion studies. Each app retains its own historical source, data grain, scope and evaluation method. The links do not combine raw records, imply retailer-level comparisons, or establish current product availability. These are independent portfolio projects, not affiliated with Sephora or Ulta.
+
 ## Makeup Intelligence Lab — Ulta extension
 
 A separate, interactive Streamlit analytics application extends the project into makeup using [Luxxify: Ulta Makeup Reviews (Kaggle)](https://www.kaggle.com/datasets/zarasarkar/makeup-insights-customer-reviews). After removing image/video records, repeated written listing/review pairs and unmatched catalog records, the snapshot contains **27,815 written review–listing pairs**, **24,909 distinct review IDs**, and 1,373 catalog listings. It supports filters, category and brand analytics, product comparisons, keyword-theme analysis, CSV exports and a data-quality audit. The public snapshots contain aggregate review counts only; no individual review text or reviewer data. The Sephora skincare study and its existing dashboards remain unchanged. **[Open the live Makeup Intelligence Lab dashboard](https://makeup-intelligence-lab.streamlit.app/).** See [Makeup Intelligence Lab documentation and deployment instructions](makeup_app/README.md).
